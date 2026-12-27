@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Your Bill</title>
+  <style>body{font-family:Arial,sans-serif;max-width:500px;margin:30px auto;padding:0 15px}
+  td,th{border:1px solid #ccc;padding:6px 12px}table{border-collapse:collapse}</style>
+</head>
+<body>
+  <nav><a href="/">Order</a> | <a href="/menu">Menu</a> | <a href="/about">About</a></nav>
+  <h1>Your Bill</h1>
+  <p>Thank you, {{ name }}!</p>
+  <table>
+    <tr><th>Item</th><th>Qty</th><th>Amount (Rs.)</th></tr>
+    {% for item, qty, amount in items %}
+    <tr><td>{{ item }}</td><td>{{ qty }}</td><td>{{ amount }}</td></tr>
+    {% endfor %}
+    <tr><th colspan="2">Total</th><th>{{ total }}</th></tr>
+  </table>
+  <p><a href="/">New order</a></p>
+</body>
+</html>

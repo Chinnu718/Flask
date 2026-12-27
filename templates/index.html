@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Place Your Order</title>
+  <style>body{font-family:Arial,sans-serif;max-width:500px;margin:30px auto;padding:0 15px}
+  td,th{border:1px solid #ccc;padding:6px 12px}table{border-collapse:collapse}</style>
+</head>
+<body>
+  <nav><a href="/">Order</a> | <a href="/menu">Menu</a> | <a href="/about">About</a></nav>
+  <h1>Place Your Order</h1>
+  <p>Enter your name and the quantity of each item (0 to {{ max_qty }}).</p>
+  {% if error %}<p style="color:red">{{ error }}</p>{% endif %}
+  <form action="/order" method="post">
+    <p>Name: <input type="text" name="name"></p>
+    {% for item, price in menu.items() %}
+    <p>{{ item }} (Rs. {{ price }}): <input type="text" name="{{ item }}" value="0" size="4"></p>
+    {% endfor %}
+    <button type="submit">Calculate Bill</button>
+  </form>
+</body>
+</html>

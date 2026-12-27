@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Our Menu</title>
+  <style>body{font-family:Arial,sans-serif;max-width:500px;margin:30px auto;padding:0 15px}
+  td,th{border:1px solid #ccc;padding:6px 12px}table{border-collapse:collapse}</style>
+</head>
+<body>
+  <nav><a href="/">Order</a> | <a href="/menu">Menu</a> | <a href="/about">About</a></nav>
+  <h1>Our Menu</h1>
+  <table>
+    <tr><th>Item</th><th>Price (Rs.)</th></tr>
+    {% for item, price in menu.items() %}
+    <tr><td>{{ item }}</td><td>{{ price }}</td></tr>
+    {% endfor %}
+  </table>
+</body>
+</html>
